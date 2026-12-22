@@ -1,6 +1,10 @@
 # Sunset Coast GP
 
-An original pseudo-3D kart racer built for make.fun's "Make the best kart racer game" bounty.
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/somanybaby/best-kart-racer-game-20261222/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/somanybaby/best-kart-racer-game-20261222/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+An original pseudo-3D kart racer built for make.fun's "Make the best kart racer game" bounty ([bounty page](https://make.fun/bounty/best-kart-racer-game-20261222-1600)).
 
 Six karts race 3 laps of the Sunset Coast circuit at golden hour: a grandstand
 straight, palm sweeps, a boardwalk item row, and a big right hairpin with a
