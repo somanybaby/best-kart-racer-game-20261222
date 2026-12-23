@@ -28,14 +28,16 @@ function shotSyncPlayer(placeWanted) {
 // the grid and the finish live in the smaller frames below it.
 function shotCover() {
   const player = Race.player;
-  const at = Track.shortcutStart + 18;
-  shotPlaceKart(player, at, 1.30, 2, SGP.maxSpeed * 0.84);
+  const at = Track.shortcutStart + 13;
+  shotPlaceKart(player, at, 1.12, 2, SGP.maxSpeed * 0.84);
   player.boostTime = 1.9;
+  player.heldItem = 'SUN STAR!';
+  player.heldItemTime = 1.4;
   const mira = Race.rivals[0], koba = Race.rivals[1];
-  shotPlaceKart(mira, at + 11, -0.35, 2, SGP.maxSpeed * 0.86);   // P1 on the asphalt
-  shotPlaceKart(koba, at + 21, 0.25, 2, SGP.maxSpeed * 0.83);    // P2 on the asphalt
+  shotPlaceKart(mira, at + 10, -0.20, 2, SGP.maxSpeed * 0.86);    // P2 on the asphalt, close
+  shotPlaceKart(koba, at + 19, 0.25, 2, SGP.maxSpeed * 0.83);    // P1 on the asphalt
   const zed = Race.rivals[3];
-  shotPlaceKart(zed, at + 5, 0.82, 1, SGP.maxSpeed * 0.10);      // a lap down, spinning on the jelly
+  shotPlaceKart(zed, at + 7, 0.80, 1, SGP.maxSpeed * 0.10);      // a lap down, spinning on the jelly
   zed.spinTime = 0.5;
   zed.spinTurnsLeft = 1;
   zed.spinAngle = Math.PI / 2;
@@ -67,8 +69,10 @@ function shotDrift() {
   player.drifting = true;
   player.driftCharge = 88;
   player.visualTilt = 0.19;
+  player.heldItem = 'NITRO!';
+  player.heldItemTime = 1.2;
   const zed = Race.rivals[3];
-  shotPlaceKart(zed, at + 15, -0.72, 2, SGP.maxSpeed * 0.10);
+  shotPlaceKart(zed, at + 11, -0.72, 2, SGP.maxSpeed * 0.10);
   zed.spinTime = 0.45;
   zed.spinTurnsLeft = 1;
   zed.spinAngle = Math.PI * 0.9;

@@ -9,8 +9,8 @@ const SGP = {
   segmentLength: 200,          // world units per road segment
   rumbleLength: 3,             // segments per red/white kerb band
   drawDistance: 170,           // segments the renderer looks ahead
-  cameraHeight: 1080,          // camera height above the road
-  cameraDepth: 0.84,           // projection depth (1 / tan(fov/2) style)
+  cameraHeight: 1000,          // camera height above the road
+  cameraDepth: 0.82,           // projection depth (1 / tan(fov/2) style)
   playerZ: 0,                  // filled in by main.js: cameraHeight * cameraDepth
   maxSpeed: 12000,             // world units per second at full throttle
   boostSpeed: 17200,           // speed while a nitro boost is burning
@@ -31,11 +31,11 @@ const SGP = {
     sunHalo: '#ff9a3d',
     sea: '#3d2b63',
     seaGlint: '#ffb347',
-    sand: '#c97e4f',
-    grass: '#3f7d4e',
-    grassDark: '#356b41',
-    roadLight: '#716c7d',
-    roadDark: '#5d586a',
+    sand: '#d98d54',
+    grass: '#3e8f4f',
+    grassDark: '#2f7340',
+    roadLight: '#6d6880',
+    roadDark: '#57536b',
     kerbRed: '#e33f4e',
     kerbWhite: '#f5f0e6',
     laneLine: '#f8e98a',

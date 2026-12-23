@@ -81,21 +81,39 @@ function buildSunsetCoastTrack() {
   Track.totalLength = Track.segments.length * SGP.segmentLength;
   Track.finishIndex = 0;
 
-  // Scenery: palms on the beach side, lamps and stands near the line,
-  // billboards that name the place so a screenshot says where you are.
+  // Scenery, dense enough that any frame of the lap looks like race day:
+  // palms, lamps, flowering bushes, beach umbrellas, balloons, packed
+  // grandstands, bunting overhead and boards that name the place.
   for (let i = 0; i < Track.segments.length; i++) {
     const seg = Track.segments[i];
-    if (i % 7 === 0) Track.placeSprite(i, 'palm', -2.6 - rnd() * 1.4);
-    if (i % 9 === 4) Track.placeSprite(i, 'palm', 2.8 + rnd() * 1.2);
+    if (i % 5 === 0) Track.placeSprite(i, 'palm', -2.5 - rnd() * 1.5);
+    if (i % 6 === 3) Track.placeSprite(i, 'palm', 2.7 + rnd() * 1.3);
     if (i % 11 === 0) Track.placeSprite(i, 'lamp', 1.9);
     if (i % 13 === 0) Track.placeSprite(i, 'lamp', -1.9);
+    if (i % 8 === 2) Track.placeSprite(i, 'bush', -2.1 - rnd() * 0.7);
+    if (i % 9 === 6) Track.placeSprite(i, 'bush', 2.2 + rnd() * 0.7);
     if (seg.zone === 'grandstand' && i % 6 === 0) Track.placeSprite(i, 'flagpole', -3.4);
     if (seg.zone === 'fairground' && i % 8 === 0) Track.placeSprite(i, 'balloon', 3.6 + rnd());
+    if (seg.zone === 'beach' && i % 10 === 5) Track.placeSprite(i, 'umbrella', -3.1 - rnd() * 0.8);
+    if (seg.zone === 'beach' && i % 14 === 8) Track.placeSprite(i, 'umbrella', 3.3 + rnd() * 0.6);
+    // festival bunting over the road through the crowd zones
+    if ((seg.zone === 'grandstand' || seg.zone === 'hairpin' || seg.zone === 'fairground') && i % 17 === 4) {
+      seg.bunting = true;
+    }
   }
+  // packed stands: both straights and the outside of the hairpin
+  Track.placeSprite(16, 'grandstand', -4.3);
+  Track.placeSprite(52, 'grandstand', 4.3);
+  Track.placeSprite(Track.shortcutStart + 8, 'grandstand', -4.4);
+  Track.placeSprite(Track.shortcutStart + 40, 'grandstand', -3.6);
+  Track.placeSprite(Track.segments.length - 34, 'grandstand', 4.3);
+  Track.placeSprite(Track.segments.length - 66, 'grandstand', -4.3);
   Track.placeSprite(6, 'billboard', -3.8);               // SUNSET COAST GP board
   Track.placeSprite(Track.shortcutStart - 10, 'shortcutSign', 1.75);
   Track.placeSprite(Track.shortcutStart + 2, 'shortcutSign', 1.75);
   Track.placeSprite(Track.segments.length - 18, 'billboard', 3.9);
+  Track.placeSprite(hairpinStart - 44, 'billboard', 3.9);
+  Track.placeSprite(hairpinEnd + 34, 'billboard', -3.9);
 
   // Pickup rows the whole field can see coming: a star line on the
   // boardwalk, nitro cans before the hairpin, jelly slicks after it.
@@ -110,6 +128,8 @@ function buildSunsetCoastTrack() {
   Track.placeItem(Track.shortcutStart - 2, 'jelly', 0.8);
   // The cut pays: a Sun Star sits on the dirt line itself, a nitro just
   // after the rejoin — taking the shortcut is how you come back.
+  Track.placeItem(Track.shortcutStart + 23, 'sunstar', 1.28);
+  Track.placeItem(Track.shortcutStart + 27, 'sunstar', 1.10);
   Track.placeItem(Track.shortcutStart + 30, 'sunstar', 1.25);
   Track.placeItem(Track.shortcutStart + 38, 'nitro', 0.2);
   Track.placeItem(Track.shortcutStart + 52, 'sunstar', -0.85);

@@ -48,12 +48,36 @@ function applyItemToKart(kart, itemType, racePosition) {
 // reads at a glance long before a kart reaches it.
 function drawItemSprite(ctx, x, y, w, itemType, bobPhase) {
   const bobY = y - Math.sin(bobPhase) * w * 0.08;
+  // pulsing ground ring so a pickup reads from far down the road
+  const ringR = w * (0.52 + 0.10 * Math.sin(bobPhase * 1.7));
+  ctx.strokeStyle = itemType === 'jelly' ? 'rgba(150,255,120,0.55)' : 'rgba(255,216,61,0.65)';
+  ctx.lineWidth = Math.max(1.5, w * 0.05);
+  ctx.beginPath();
+  ctx.ellipse(x, y - w * 0.02, ringR, ringR * 0.30, 0, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.save();
   ctx.translate(x, bobY);
   if (itemType === 'sunstar') drawSunStar(ctx, w);
   else if (itemType === 'nitro') drawNitroCan(ctx, w);
   else drawJellySlick(ctx, w, y - bobY);
   ctx.restore();
+  // sparkle flecks around the prize
+  if (itemType !== 'jelly') {
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (let i = 0; i < 3; i++) {
+      const a = bobPhase * 0.9 + i * Math.PI * 2 / 3;
+      const sx = x + Math.cos(a) * w * 0.62;
+      const sy = bobY - w * 0.5 + Math.sin(a) * w * 0.34;
+      const r = Math.max(1.2, w * 0.045);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - r * 2);
+      ctx.lineTo(sx + r, sy);
+      ctx.lineTo(sx, sy + r * 2);
+      ctx.lineTo(sx - r, sy);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
 }
 
 function drawSunStar(ctx, w) {
