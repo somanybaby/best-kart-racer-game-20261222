@@ -28,7 +28,12 @@ function drawKartSprite(ctx, x, y, w, scheme, tilt, flame) {
   ctx.translate(-x, -y);
   ctx.lineJoin = 'round';
 
-  // ground shadow, tight and dark so the kart sits on the road
+  // ground shadow: a long low-sun smear stretching toward the camera,
+  // then a tight dark core so the kart sits on the road
+  ctx.fillStyle = 'rgba(10,4,24,0.20)';
+  ctx.beginPath();
+  ctx.ellipse(x + w * 0.13, y + h * 0.045, w * 0.68, h * 0.10, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = 'rgba(10,4,24,0.42)';
   ctx.beginPath();
   ctx.ellipse(x, y - h * 0.015, w * 0.54, h * 0.085, 0, 0, Math.PI * 2);
@@ -76,6 +81,15 @@ function drawKartSprite(ctx, x, y, w, scheme, tilt, flame) {
     ctx.fillStyle = 'rgba(20,8,36,0.75)';
     roundRectPath(ctx, px - w * 0.09, y - h * 0.50, w * 0.18, h * 0.09, w * 0.04);
     ctx.fill();
+    // gloss streak across the pod shoulder so the paint reads as curved
+    ctx.fillStyle = 'rgba(255,255,255,0.34)';
+    ctx.beginPath();
+    ctx.moveTo(px - w * 0.115, y - h * 0.50);
+    ctx.quadraticCurveTo(px, y - h * 0.545, px + w * 0.115, y - h * 0.50);
+    ctx.lineTo(px + w * 0.085, y - h * 0.455);
+    ctx.quadraticCurveTo(px, y - h * 0.49, px - w * 0.085, y - h * 0.455);
+    ctx.closePath();
+    ctx.fill();
   }
 
   // rear tyres, fat and treaded, in front of the pods' outer edge
@@ -109,44 +123,49 @@ function drawKartSprite(ctx, x, y, w, scheme, tilt, flame) {
   ctx.beginPath();
   ctx.ellipse(x, y - h * 0.665, w * 0.052, h * 0.032, 0, 0, Math.PI * 2);
   ctx.fill();
+  // painted spine cover over the engine, body colour with a white
+  // centre stripe and a sun glint — the panel that ties the kart's
+  // colour together between the seat and the number plate
+  const spineGrad = ctx.createLinearGradient(x - w * 0.09, 0, x + w * 0.09, 0);
+  spineGrad.addColorStop(0, shade(scheme.body, -26));
+  spineGrad.addColorStop(0.5, shade(scheme.body, 30));
+  spineGrad.addColorStop(1, shade(scheme.body, -26));
+  ctx.fillStyle = spineGrad;
+  roundRectPath(ctx, x - w * 0.085, y - h * 0.60, w * 0.17, h * 0.34, w * 0.05);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,248,234,0.9)';
+  ctx.fillRect(x - w * 0.016, y - h * 0.60, w * 0.032, h * 0.34);
 
-  // two-element rear wing on swan-neck struts, numbered endplates
+  // two-element rear wing on swan-neck struts, numbered endplates.
+  // The wing rides high, clear of the helmet dome, and its lettering is
+  // painted later (after the driver) so nothing can cover it.
   ctx.strokeStyle = '#241432';
   ctx.lineWidth = w * 0.045;
   for (const side of [-1, 1]) {
     ctx.beginPath();
     ctx.moveTo(x + side * w * 0.10, y - h * 0.60);
-    ctx.quadraticCurveTo(x + side * w * 0.16, y - h * 0.86, x + side * w * 0.13, y - h * 0.97);
+    ctx.quadraticCurveTo(x + side * w * 0.16, y - h * 0.90, x + side * w * 0.13, y - h * 1.03);
     ctx.stroke();
   }
-  const wingGrad = ctx.createLinearGradient(0, y - h * 1.08, 0, y - h * 0.88);
+  const wingGrad = ctx.createLinearGradient(0, y - h * 1.14, 0, y - h * 0.94);
   wingGrad.addColorStop(0, shade(scheme.accent, 34));
   wingGrad.addColorStop(1, shade(scheme.accent, -30));
   ctx.fillStyle = wingGrad;
-  roundRectPath(ctx, x - w * 0.47, y - h * 1.06, w * 0.94, h * 0.115, w * 0.045);
+  roundRectPath(ctx, x - w * 0.47, y - h * 1.12, w * 0.94, h * 0.115, w * 0.045);
   ctx.fill();
   ctx.strokeStyle = ink;
   ctx.lineWidth = Math.max(1.2, w * 0.01);
   ctx.stroke();
   ctx.fillStyle = shade(scheme.accent, -46);
-  roundRectPath(ctx, x - w * 0.47, y - h * 0.925, w * 0.94, h * 0.05, w * 0.02);
+  roundRectPath(ctx, x - w * 0.47, y - h * 0.985, w * 0.94, h * 0.05, w * 0.02);
   ctx.fill();
   for (const side of [-1, 1]) {
     ctx.fillStyle = scheme.body;
-    roundRectPath(ctx, x + side * w * 0.47 - w * 0.035, y - h * 1.10, w * 0.07, h * 0.26, w * 0.02);
+    roundRectPath(ctx, x + side * w * 0.47 - w * 0.035, y - h * 1.16, w * 0.07, h * 0.28, w * 0.02);
     ctx.fill();
     ctx.strokeStyle = ink;
     ctx.stroke();
   }
-  // wing lettering flips dark on light wings (yellow, white) so it reads
-  const accN = parseInt(scheme.accent.slice(1), 16);
-  const accLum = ((accN >> 16) & 255) + ((accN >> 8) & 255) + (accN & 255);
-  ctx.fillStyle = accLum > 520 ? 'rgba(36,20,50,0.92)' : 'rgba(255,255,255,0.92)';
-  ctx.font = `800 ${Math.round(h * 0.085)}px system-ui, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(scheme.wingWord, x - w * 0.30, y - h * 1.0);
-  ctx.fillText(String(scheme.number), x + w * 0.30, y - h * 1.0);
 
   // seat with headrest wings
   ctx.fillStyle = '#2c2138';
@@ -216,6 +235,27 @@ function drawKartSprite(ctx, x, y, w, scheme, tilt, flame) {
   roundRectPath(ctx, x - w * 0.11, y - h * 0.928, w * 0.10, h * 0.028, w * 0.014);
   ctx.fill();
 
+  // wing lettering, painted after the driver so the helmet can never
+  // cover it: word on the left element, number on the right, and the
+  // number again on each endplate. Dark ink on light wings so it reads.
+  const accN = parseInt(scheme.accent.slice(1), 16);
+  const accLum = ((accN >> 16) & 255) + ((accN >> 8) & 255) + (accN & 255);
+  ctx.fillStyle = accLum > 520 ? 'rgba(36,20,50,0.92)' : 'rgba(255,255,255,0.92)';
+  ctx.font = `800 ${Math.round(h * 0.078)}px system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(scheme.wingWord, x - w * 0.315, y - h * 1.062);
+  ctx.fillText(String(scheme.number), x + w * 0.315, y - h * 1.062);
+  ctx.font = `800 ${Math.round(h * 0.11)}px system-ui, sans-serif`;
+  for (const side of [-1, 1]) {
+    ctx.fillStyle = 'rgba(30,16,48,0.88)';
+    ctx.beginPath();
+    ctx.arc(x + side * w * 0.47, y - h * 1.02, w * 0.032, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff8ea';
+    ctx.fillText(String(scheme.number), x + side * w * 0.47, y - h * 1.02);
+  }
+
   // number plate on the engine, between the exhausts
   ctx.fillStyle = '#fff8ea';
   roundRectPath(ctx, x - w * 0.105, y - h * 0.47, w * 0.21, h * 0.19, w * 0.03);
@@ -258,6 +298,12 @@ function drawTyre(ctx, cx, bottomY, w, h, scheme) {
     ctx.fillRect(cx - w * 0.42, ty, w * 0.30, h * 0.07);
     ctx.fillRect(cx + w * 0.12, ty, w * 0.30, h * 0.07);
   }
+  // cream whitewall ring so the wheel reads at a distance
+  ctx.strokeStyle = 'rgba(245,240,230,0.55)';
+  ctx.lineWidth = Math.max(1.2, w * 0.07);
+  ctx.beginPath();
+  ctx.arc(cx, bottomY - h * 0.46, w * 0.335, 0, Math.PI * 2);
+  ctx.stroke();
   // rim + spokes + hub
   const rimY = bottomY - h * 0.46, rimR = w * 0.27;
   ctx.fillStyle = '#c9c9d8';

@@ -364,7 +364,7 @@ function drawRoadSegment(ctx, width, seg, p1, p2) {
   ctx.fillRect(0, p2.y, width, p1.y - p2.y);
   const kerb = seg.kerbBand === 0 ? colors.kerbRed : colors.kerbWhite;
   const road = seg.kerbBand === 0 ? colors.roadLight : colors.roadDark;
-  const r1 = p1.w / 8, r2 = p2.w / 8;
+  const r1 = p1.w / 6.5, r2 = p2.w / 6.5;
   drawPolygon(ctx, p1.x - p1.w - r1, p1.y, p1.x - p1.w, p1.y, p2.x - p2.w, p2.y, p2.x - p2.w - r2, p2.y, kerb);
   drawPolygon(ctx, p1.x + p1.w + r1, p1.y, p1.x + p1.w, p1.y, p2.x + p2.w, p2.y, p2.x + p2.w + r2, p2.y, kerb);
   if (seg.index === 0) {
@@ -378,7 +378,7 @@ function drawRoadSegment(ctx, width, seg, p1, p2) {
       const off = laneAt - bend * 0.30;
       const t1 = p1.w * 0.13, t2 = p2.w * 0.13;
       const c1 = p1.x + off * p1.w, c2 = p2.x + off * p2.w;
-      drawPolygon(ctx, c1 - t1, p1.y, c1 + t1, p1.y, c2 + t2, p2.y, c2 - t2, p2.y, 'rgba(24,18,36,0.20)');
+      drawPolygon(ctx, c1 - t1, p1.y, c1 + t1, p1.y, c2 + t2, p2.y, c2 - t2, p2.y, 'rgba(24,18,36,0.30)');
     }
     if (p1.w > 90) {
       ctx.fillStyle = 'rgba(255,255,255,0.10)';
@@ -387,6 +387,16 @@ function drawRoadSegment(ctx, width, seg, p1, p2) {
         const sx = p1.x - p1.w + fx * p1.w * 2;
         const sy = p2.y + ((seg.index * 29 + i * 41) % 10) / 10 * Math.max(1, p1.y - p2.y);
         ctx.fillRect(sx, sy, Math.max(1.5, p1.w * 0.012), Math.max(1, (p1.y - p2.y) * 0.16));
+      }
+      // worn dark patches and tar seams so the asphalt has a grain
+      ctx.fillStyle = 'rgba(16,12,26,0.16)';
+      for (let i = 0; i < 3; i++) {
+        const fx = ((seg.index * 83 + i * 211) % 100) / 100;
+        const px = p1.x - p1.w + fx * p1.w * 2;
+        const py = p2.y + ((seg.index * 47 + i * 31) % 10) / 10 * Math.max(1, p1.y - p2.y);
+        ctx.beginPath();
+        ctx.ellipse(px, py, p1.w * 0.10, Math.max(1, (p1.y - p2.y) * 0.30), 0, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
     // solid white edge lines just inside the kerbs, on every segment
@@ -600,17 +610,20 @@ function drawDriftEffects(ctx, kx, ky, kw, player, timePhase) {
     ctx.quadraticCurveTo(kx + side * kw - dir * kw * 0.10, ky - kw * 0.22, kx + side * kw - dir * kw * 0.34, ky - kw * 0.40);
     ctx.stroke();
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.35)';
-  for (const side of [-0.42, 0.42]) {
+  // smoke puffs boiling off both rear tyres, low and wide
+  for (let i = 0; i < 6; i++) {
+    const side = i % 2 === 0 ? -0.42 : 0.42;
+    const t = (i / 6) + ((timePhase * 1.3) % 0.16);
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.50 * (1 - t * 0.7)).toFixed(3) + ')';
     ctx.beginPath();
-    ctx.ellipse(kx + side * kw, ky - 2, kw * 0.10, kw * 0.035, 0, 0, Math.PI * 2);
+    ctx.ellipse(kx + side * kw - dir * kw * 0.16 * t, ky - 2 - kw * 0.10 * t, kw * (0.10 + 0.13 * t), kw * (0.035 + 0.045 * t), 0, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.fillStyle = '#ffcf4d';
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 11; i++) {
     const sx = kx - dir * kw * (0.45 + ((i * 37 + Math.floor(timePhase * 9) * 13) % 30) / 55);
     const sy = ky - 2 - ((i * 53) % 17);
-    ctx.fillRect(sx, sy, 3.2, 3.2);
+    ctx.fillRect(sx, sy, 4, 4);
   }
 }
 

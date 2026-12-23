@@ -123,6 +123,7 @@ function buildSunsetCoastTrack() {
   Track.placeItem(starRow + 9, 'sunstar', 0);
   Track.placeItem(hairpinStart - 20, 'nitro', -0.5);
   Track.placeItem(hairpinStart - 20, 'nitro', 0.5);
+  Track.placeItem(Track.shortcutStart - 24, 'nitro', 0.34);
   Track.placeItem(Track.shortcutStart - 8, 'nitro', -0.4);
   Track.placeItem(Track.shortcutStart + 4, 'sunstar', 0.3);
   Track.placeItem(Track.shortcutStart - 2, 'jelly', 0.8);

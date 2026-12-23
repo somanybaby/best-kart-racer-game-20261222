@@ -34,15 +34,15 @@ function shotCover() {
   player.heldItem = 'SUN STAR!';
   player.heldItemTime = 1.4;
   const mira = Race.rivals[0], koba = Race.rivals[1];
-  shotPlaceKart(mira, at + 10, -0.20, 2, SGP.maxSpeed * 0.86);    // P2 on the asphalt, close
-  shotPlaceKart(koba, at + 19, 0.25, 2, SGP.maxSpeed * 0.83);    // P1 on the asphalt
+  shotPlaceKart(mira, at + 8, -0.20, 2, SGP.maxSpeed * 0.86);     // P2 on the asphalt, close and big
+  shotPlaceKart(koba, at + 14, -0.62, 2, SGP.maxSpeed * 0.83);   // P1 wide left, clear of the wing
   const zed = Race.rivals[3];
   shotPlaceKart(zed, at + 7, 0.80, 1, SGP.maxSpeed * 0.10);      // a lap down, spinning on the jelly
   zed.spinTime = 0.5;
   zed.spinTurnsLeft = 1;
   zed.spinAngle = Math.PI / 2;
-  shotPlaceKart(Race.rivals[2], at - 14, -0.4, 2, SGP.maxSpeed * 0.7);
-  shotPlaceKart(Race.rivals[4], at + 34, 0.5, 1, SGP.maxSpeed * 0.78);   // Otto is a lap down
+  shotPlaceKart(Race.rivals[2], at + 24, 0.62, 2, SGP.maxSpeed * 0.7);
+  shotPlaceKart(Race.rivals[4], at + 29, -0.05, 1, SGP.maxSpeed * 0.78);   // Otto is a lap down
   Race.raceTime = 16.8;
   Race.bestLapTime = 9.4;
   Race.state = 'racing';
@@ -56,6 +56,13 @@ function shotGrid() {
   Race.state = 'grid';
   Race.countdown = 1.4;
   Race.raceTime = 0;
+  // a lower, closer camera for the grid so the six karts fill the frame,
+  // stepped half a lane sideways so the column ahead peeks out from
+  // behind the player's kart instead of hiding inside its silhouette
+  SGP.cameraHeight = 905;
+  SGP.cameraDepth = 0.865;
+  SGP.playerZ = SGP.cameraHeight * SGP.cameraDepth;
+  Race.player.offset += 0.18;
   shotSyncPlayer();
 }
 
@@ -67,8 +74,13 @@ function shotDrift() {
   const at = Track.shortcutStart - 30;
   shotPlaceKart(player, at, 0.34, 2, SGP.maxSpeed * 0.64);
   player.drifting = true;
-  player.driftCharge = 88;
+  player.driftCharge = 100;
   player.visualTilt = 0.19;
+  // slightly lower camera so the drifting kart looms larger; the nitro
+  // can placed on this line six segments out is in frame, ring pulsing
+  SGP.cameraHeight = 940;
+  SGP.cameraDepth = 0.85;
+  SGP.playerZ = SGP.cameraHeight * SGP.cameraDepth;
   player.heldItem = 'NITRO!';
   player.heldItemTime = 1.2;
   const zed = Race.rivals[3];
